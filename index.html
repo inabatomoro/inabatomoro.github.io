@@ -1,445 +1,630 @@
 <!DOCTYPE html>
-<html lang="ja">
-
+<html lang="ja" class="no3d">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>document.documentElement.classList.add('js');</script>
-    <title>STUDIO WORKS LLC.｜Web制作・Web開発・AI導入支援</title>
-    <meta name="description"
-        content="STUDIO WORKS LLC.は、Web制作・Web開発・AI導入支援を手がける東京のクリエイティブスタジオです。戦略から設計・デザイン・実装・運用まで、事業を前に進めるクリエイティブをワンストップで提供します。">
-
-    <!-- OGP設定 -->
-    <meta property="og:title" content="STUDIO WORKS LLC.｜Web制作・Web開発・AI導入支援">
-    <meta property="og:description"
-        content="STUDIO WORKS LLC.は、Web制作・Web開発・AI導入支援を手がける東京のクリエイティブスタジオです。戦略から設計・デザイン・実装・運用まで、事業を前に進めるクリエイティブをワンストップで提供します。">
-    <meta property="og:image" content="https://www.studio-works.jp/images/ogp_image.png">
-    <meta property="og:url" content="https://www.studio-works.jp">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="STUDIO WORKS LLC.">
-
-    <!-- Twitter Card設定 -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="STUDIO WORKS LLC.｜Web制作・Web開発・AI導入支援">
-    <meta name="twitter:description"
-        content="STUDIO WORKS LLC.は、Web制作・Web開発・AI導入支援を手がける東京のクリエイティブスタジオです。戦略から設計・デザイン・実装・運用までワンストップで提供します。">
-    <meta name="twitter:image" content="https://www.studio-works.jp/images/ogp_image.png">
-
-    <link rel="canonical" href="https://www.studio-works.jp/">
-    <link rel="alternate" hreflang="ja" href="https://www.studio-works.jp/">
-    <link rel="alternate" hreflang="en" href="https://www.studio-works.jp/en.html">
-
-    <!-- JSON-LD 構造化データ -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://www.studio-works.jp/#organization",
-          "name": "STUDIO WORKS LLC.",
-          "url": "https://www.studio-works.jp",
-          "logo": "https://www.studio-works.jp/images/favicon.png",
-          "description": "Web制作・Web開発・AI導入支援を手がける東京のクリエイティブスタジオ",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "渋谷区",
-            "addressRegion": "東京都",
-            "addressCountry": "JP"
-          },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "contactType": "customer service",
-            "email": "info@studio-works.jp"
-          },
-          "knowsAbout": ["Web Production", "Web Development", "AI Integration", "UI/UX Design"]
-        },
-        {
-          "@type": "WebSite",
-          "name": "STUDIO WORKS LLC.｜Web制作・Web開発・AI導入支援",
-          "url": "https://www.studio-works.jp",
-          "publisher": { "@id": "https://www.studio-works.jp/#organization" }
-        }
-      ]
-    }
-    </script>
-
-    <link rel="icon" href="images/favicon.png" sizes="any">
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Anton&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-
-    <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
-    </script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script defer src="script.js"></script>
-    <script type="module" src="webgl.js"></script>
+<meta charset="utf-8">
+<!-- 計測（Googleタグマネージャー）。本番のドメインでだけ動く -->
+<script>if(location.hostname==='www.studio-works.jp'){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TNT7RFL5');}</script>
+<script>document.documentElement.classList.remove('no3d')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>合同会社STUDIO WORKS｜業務支援システム開発・サイト制作・映像制作・内製化支援・AI導入支援</title>
+<meta name="description" content="手作業を、仕組みに変える。業務支援システムの開発、ホームページや会員サイト、映像の制作から、内製化支援、AI導入支援まで、代表がずっと担当いたします。">
+<link rel="canonical" href="https://www.studio-works.jp/">
+<meta name="theme-color" content="#0a0f0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="合同会社STUDIO WORKS">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="合同会社STUDIO WORKS｜業務支援システム開発・サイト制作・映像制作・内製化支援・AI導入支援">
+<meta property="og:description" content="手作業を、仕組みに変える。業務支援システムの開発、ホームページや会員サイト、映像の制作から、内製化支援、AI導入支援まで、代表がずっと担当いたします。">
+<meta property="og:url" content="https://www.studio-works.jp/">
+<meta property="og:image" content="https://www.studio-works.jp/site/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.studio-works.jp/#organization",
+   "name": "合同会社STUDIO WORKS",
+   "alternateName": "STUDIO WORKS LLC.",
+   "url": "https://www.studio-works.jp/",
+   "logo": "https://www.studio-works.jp/site/icon-512.png",
+   "description": "手作業を、仕組みに変える。業務支援システムの開発、ホームページや会員サイト、映像の制作から、内製化支援、AI導入支援まで、代表がずっと担当いたします。",
+   "email": "info@studio-works.jp",
+   "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "JP",
+    "addressRegion": "東京都",
+    "addressLocality": "渋谷区",
+    "streetAddress": "円山町"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "info@studio-works.jp",
+    "availableLanguage": "ja"
+   },
+   "knowsAbout": [
+    "業務支援システム開発",
+    "ホームページ制作",
+    "LP制作",
+    "会員サイト制作",
+    "映像制作",
+    "内製化支援",
+    "AI導入支援"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.studio-works.jp/#website",
+   "name": "合同会社STUDIO WORKS",
+   "url": "https://www.studio-works.jp/",
+   "inLanguage": "ja",
+   "publisher": {
+    "@id": "https://www.studio-works.jp/#organization"
+   }
+  }
+ ]
+}
+</script>
+<link rel="icon" href="images/favicon.png">
+<link rel="apple-touch-icon" href="site/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="site/style.css">
+<link rel="stylesheet" href="site/sp.css">
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/"
+}}
+</script>
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.core.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/loaders/SVGLoader.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/postprocessing/EffectComposer.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/postprocessing/RenderPass.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/postprocessing/ShaderPass.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/postprocessing/Pass.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/postprocessing/MaskPass.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/shaders/CopyShader.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/shaders/LuminosityHighPassShader.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/boxes.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/film-scene.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/index.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/items.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/logo-path.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/logo.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/mat.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/portrait.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/rig.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-ai.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-base.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-door.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-film.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-finale.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-gates.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-hero.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-map.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-papers.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-price.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-road.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-site.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-support.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-system.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-value.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-works.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/s-worry.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/ship.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/stage.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/tex.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/time.js">
+<link rel="modulepreload" media="(prefers-reduced-motion: no-preference)" href="site/world/view.js">
 </head>
-
 <body>
-    <!-- Preloader -->
-    <div class="preloader" aria-hidden="true">
-        <div class="preloader__inner">
-            <p class="preloader__logo">STUDIO WORKS<span class="preloader__reg">®</span></p>
-            <ul class="preloader__words">
-                <li>WEB PRODUCTION</li>
-                <li>WEB DEVELOPMENT</li>
-                <li>AI INTEGRATION</li>
-            </ul>
-        </div>
-        <div class="preloader__count"><span id="pre-count">000</span></div>
-        <div class="preloader__bar"><i id="pre-bar"></i></div>
-    </div>
+<a class="skip" href="#main">本文へ移動</a>
+<canvas id="world" aria-hidden="true"></canvas>
 
-    <!-- WebGL Background -->
-    <canvas id="gl" aria-hidden="true"></canvas>
-    <!-- Film grain -->
-    <div class="grain" aria-hidden="true"></div>
-    <!-- Custom cursor -->
-    <div class="cursor" aria-hidden="true">
-        <div class="cursor__dot"></div>
-        <div class="cursor__label"></div>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sw-mark" viewBox="0 0 311 164"><path fill-rule="evenodd" d="M52.5 1.0L150.3 1.0L132.5 33.0L50.5 33.0C42.2 33.0 35.8 42.1 35.8 50.5C35.8 58.7 42.5 67.7 49.5 67.7L104.5 67.7C129.4 67.7 149.8 90.3 149.8 116.0C149.8 140.2 131.3 164.0 106.5 164.0L0.0 164.0L17.8 133.4L102.5 133.4C112.2 133.4 118.7 125.3 118.7 116.0C118.7 105.8 113.1 98.5 102.5 98.5L53.5 98.5C26.2 98.5 5.5 77.9 5.5 51.0C5.5 23.2 26.2 1.0 52.5 1.0ZM208.3 0.2C171.3 4.3 145.8 26.9 137.7 62.8C153.9 76.3 164.8 93.2 164.8 115.0C164.8 120.2 164.4 126.2 163.5 131.3C176.0 146.3 191.5 153.6 211.3 156.0L227.7 119.5L244.5 156.0C283.8 147.7 311.0 119.3 311.0 79.0C311.0 35.5 281.3 5.1 238.0 0.2L231.7 13.0L238.3 27.5C238.5 27.7 242.8 31.6 243.0 31.8C265.3 39.1 279.7 54.7 279.7 79.0C279.7 97.2 274.5 104.8 261.3 116.3ZM189.5 37.8C176.7 47.0 169.9 55.7 169.9 72.0C169.9 91.0 179.4 106.3 194.8 117.3L210.5 82.5Z"/></symbol>
+</svg>
 
-    <header class="site-head">
-        <a href="#hero" class="site-head__logo" data-scroll-to>STUDIO WORKS<span class="reg">®</span></a>
-        <div class="site-head__right">
-            <a href="en.html" class="site-head__lang" data-scramble>EN</a>
-            <button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu">
-                <span class="menu-btn__txt">MENU</span>
-                <span class="menu-btn__lines"><i></i><i></i></span>
-            </button>
-        </div>
-    </header>
+<header class="head">
+  <a class="head__logo" href="#top" aria-label="合同会社STUDIO WORKS トップへ">
+    <svg class="head__mark" aria-hidden="true"><use href="#sw-mark"/></svg>
+    <span class="head__name">STUDIO WORKS</span>
+  </a>
+  <nav class="head__nav" id="menu" aria-label="メインメニュー">
+    <a href="#can">できること</a>
+    <a href="#works">制作実績</a>
+    <a href="#value">大切にしていること</a>
+    <a href="#flow">ご相談の流れ</a>
+    <a href="#price">料金の目安</a>
+    <a href="#company">会社概要</a>
+  </nav>
+  <a class="btn btn--main btn--head" href="mailto:info@studio-works.jp?subject=%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" data-cta="head">まずは聞いてみる</a>
+  <button type="button" class="head__menu" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="メニューを開く"><i></i><i></i><i></i></button>
+</header>
 
-    <!-- Fullscreen menu -->
-    <nav class="menu" id="menu" aria-hidden="true">
-        <div class="menu__bg"></div>
-        <div class="menu__inner">
-            <ol class="menu__list">
-                <li><a href="#hero" data-scroll-to data-scramble>TOP</a><span class="menu__jp">トップ</span></li>
-                <li><a href="#concept" data-scroll-to data-scramble>CONCEPT</a><span class="menu__jp">コンセプト</span></li>
-                <li><a href="#works" data-scroll-to data-scramble>WORKS</a><span class="menu__jp">制作実績</span></li>
-                <li><a href="#service" data-scroll-to data-scramble>SERVICE</a><span class="menu__jp">サービス</span></li>
-                <li><a href="#reason" data-scroll-to data-scramble>APPROACH</a><span class="menu__jp">私たちの進め方</span></li>
-                <li><a href="#news" data-scroll-to data-scramble>NEWS</a><span class="menu__jp">ニュース</span></li>
-                <li><a href="#contact" data-scroll-to data-scramble>CONTACT</a><span class="menu__jp">お問い合わせ</span></li>
-            </ol>
-            <div class="menu__foot">
-                <a href="https://www.studio-works.jp/stuwor-port/" data-scramble>CANVAS ↗</a>
-                <a href="mailto:info@studio-works.jp" data-scramble>MAIL ↗</a>
+<nav class="prog" aria-label="ページ内の現在地">
+  <ol>
+    <li><a href="#top"><span>トップ</span></a></li>
+    <li><a href="#worry"><span>お悩み</span></a></li>
+    <li><a href="#solve"><span>お引き受け</span></a></li>
+    <li><a href="#can"><span>弊社でできること</span></a></li>
+    <li class="sub"><a href="#system"><span>業務支援システム開発</span></a></li>
+    <li class="sub"><a href="#site"><span>サイト制作</span></a></li>
+    <li class="sub"><a href="#film"><span>映像制作</span></a></li>
+    <li class="sub"><a href="#inhouse"><span>内製化支援</span></a></li>
+    <li class="sub"><a href="#ai"><span>AI導入支援</span></a></li>
+    <li><a href="#works"><span>制作実績</span></a></li>
+    <li><a href="#value"><span>大切にしていること</span></a></li>
+    <li><a href="#flow"><span>ご相談の流れ</span></a></li>
+    <li><a href="#price"><span>料金の目安</span></a></li>
+    <li><a href="#company"><span>会社概要</span></a></li>
+    <li><a href="#contact"><span>お問い合わせ</span></a></li>
+  </ol>
+</nav>
+
+<main id="main" tabindex="-1">
+
+  <section id="top" class="sec">
+    <div class="beat" data-s="top" style="--hold:15vh">
+      <div class="beat__in">
+        <div class="col col--top">
+          <h1>手作業を、<br>仕組みに変える。</h1>
+          <p class="lead">業務支援システムの開発から、<span class="sp wb"></span>ホームページや<span class="sp wb"></span>会員サイト、<span class="sp wb"></span>映像の制作、<span class="sp wb"></span>AIの導入まで。<span class="sp wb"></span>会社の仕事を<span class="sp wb"></span>支える仕組みを、<span class="sp wb"></span>一社ずつ<span class="sp wb"></span>おつくりします。</p>
+          <div class="acts">
+            <div class="acts__main">
+              <a class="btn btn--main" href="mailto:info@studio-works.jp?subject=%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" data-cta="hero">まずは聞いてみる</a>
+              <small>メールが開きます。<span class="sp wb"></span>ひとことで大丈夫です。</small>
             </div>
+            <a class="btn btn--sub" href="#can">できることを見る</a>
+          </div>
+          <ul class="biz">
+            <li><a href="#system">業務支援システム開発</a></li>
+            <li><a href="#site">サイト制作</a></li>
+            <li><a href="#film">映像制作</a></li>
+            <li><a href="#inhouse">内製化支援</a></li>
+            <li><a href="#ai">AI導入支援</a></li>
+          </ul>
         </div>
+        <p class="scroll">スクロール</p>
+        <div class="still" aria-hidden="true"><svg class="still__logo"><use href="#sw-mark"/></svg><svg class="still__cur" viewBox="0 0 88 116"><path d="M33 6h22v44l27-10L44 110 6 40l27 10z" fill="#3f9a33" stroke="#b9c0b6" stroke-width="8" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+    <div class="gap" style="--h:34vh"></div>
+  </section>
+
+  <section id="worry" class="sec" aria-labelledby="h-worry">
+    <div class="beat" data-s="worry" style="--hold:176vh">
+      <div class="beat__in">
+        <div class="col col--worry">
+          <h2 id="h-worry" tabindex="-1">こんな手作業、<br>残っていませんか？</h2>
+          <ul class="worry" id="worry-list">
+            <li>同じ内容を、<span class="sp wb"></span>Excelに<span class="sp wb"></span>何度も手で<span class="sp wb"></span>入力している</li>
+            <li>請求書や<span class="sp wb"></span>見積書を、<span class="sp wb"></span>1枚ずつ作って<span class="sp wb"></span>発行している</li>
+            <li>紙やメールで<span class="sp wb"></span>届いた注文を、<span class="sp wb"></span>打ち直している</li>
+            <li>どのファイルが<span class="sp wb"></span>最新か、<span class="sp wb"></span>分からなくなる</li>
+            <li>詳しい人が<span class="sp wb"></span>休むと、<span class="sp wb"></span>その仕事が<span class="sp wb"></span>止まる</li>
+          </ul>
+          <p class="worry__end" id="worry-end">直したくても、<span class="sp wb"></span>社内に頼める<span class="sp wb"></span>人がいない。</p>
+        </div>
+      </div>
+    </div>
+    <div class="gap" style="--h:40vh"></div>
+  </section>
+
+  <section id="solve" class="sec" aria-labelledby="h-solve">
+    <div class="beat" data-s="solve" style="--hold:15vh">
+      <div class="beat__in">
+        <div class="col">
+          <h2 id="h-solve" tabindex="-1" class="hero2">社外のシステム担当、<br>お引き受け<span class="sp wb"></span>いたします。</h2>
+          <p class="lead">業務のお困りごとを<span class="sp wb"></span>うかがい、<span class="sp wb"></span>何を仕組みに<span class="sp wb"></span>するかを<span class="sp wb"></span>一緒に決めます。<span class="sp wb"></span>つくって、<span class="sp wb"></span>社内で<span class="sp wb"></span>使えるように<span class="sp wb"></span>なるまで、<span class="sp wb"></span>代表がずっと<span class="sp wb"></span>担当いたします。</p>
+          <div class="acts">
+            <div class="acts__main">
+              <a class="btn btn--main" href="mailto:info@studio-works.jp?subject=%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" data-cta="solve">まずは聞いてみる</a>
+              <small>メールが開きます。<span class="sp wb"></span>ひとことで大丈夫です。</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="can" class="sec" aria-labelledby="h-can">
+    <div class="door door--big" data-big="can">
+      <div class="door__pin">
+        <div class="big__in">
+          <h2 id="h-can" tabindex="-1">弊社でできること</h2>
+          <p class="big__p">つくるところから、社内で動かし、<br>自分たちでつくれるようになるまで。</p>
+        </div>
+        <div class="map" id="map">
+          <div class="map__g">
+            <h3 class="kind" style="--px:-62;--py:33.6">つくる</h3>
+            <ul>
+              <li class="c" style="--px:-62;--py:55.4"><a href="#system"><b>業務支援システム開発</b></a></li>
+              <li class="c" style="--px:-15.4;--py:55.4"><a href="#site"><b>サイト制作</b></a></li>
+              <li class="c" style="--px:-10;--py:79"><a href="#film"><b>映像制作</b></a></li>
+            </ul>
+            <p class="map__more" style="--px:-66;--py:77"><span>ほかにも、ECサイト、SEO対策、<br>ショート動画など</span></p>
+          </div>
+          <div class="map__g">
+            <h3 class="kind" style="--px:18.6;--py:68">社内で動かす</h3>
+            <ul><li style="--px:18.6;--py:73"><a href="#inhouse"><b>内製化支援</b></a></li></ul>
+          </div>
+          <div class="map__g">
+            <h3 class="kind" style="--px:45.2;--py:68">自分たちでつくる</h3>
+            <ul><li style="--px:45.2;--py:73"><a href="#ai"><b>AI導入支援</b></a></li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="system" class="sec" aria-labelledby="h-system">
+    <div class="door" data-door="0">
+      <div class="door__pin">
+        <p class="door__q">毎月の事務作業に、<br>追われていませんか？</p>
+        <div class="door__a">
+          <span class="kind">つくる</span>
+          <h2 id="h-system" tabindex="-1">業務支援<span class="sp wb"></span>システム開発</h2>
+          <p>手で行っている<span class="sp wb"></span>作業を、<span class="sp wb"></span>会社に合った<span class="sp wb"></span>仕組みに<span class="sp wb"></span>置き換えます。</p>
+        </div>
+      </div>
+    </div>
+    <div class="beat" data-s="ex" style="--hold:218vh">
+      <div class="beat__in">
+        <div class="col">
+          <div class="panes" data-p="system">
+            <div class="pane">
+              <h3 class="name">見積書と<span class="sp wb"></span>請求書の<span class="sp wb"></span>発行</h3>
+              <p class="one">見積書から、<br>そのまま請求書をつくれます。</p>
+            </div>
+            <div class="pane">
+              <h3 class="name">注文と<span class="sp wb"></span>在庫の管理</h3>
+              <p class="one">届いた注文を、<br>ひとつの画面に集めます。</p>
+            </div>
+            <div class="pane">
+              <h3 class="name">日報と<span class="sp wb"></span>月末の集計</h3>
+              <p class="one">入力すると、<br>その日のうちに集計されます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="site" class="sec" aria-labelledby="h-site">
+    <div class="door" data-door="1">
+      <div class="door__pin">
+        <p class="door__q">会社のこと、<br>きちんとPR<br class="sp">できていますか？</p>
+        <div class="door__a">
+          <span class="kind">つくる</span>
+          <h2 id="h-site" tabindex="-1">サイト制作</h2>
+          <p>会社の価値を<span class="sp wb"></span>言葉にして、<span class="sp wb"></span>伝わるページに<span class="sp wb"></span>仕上げます。</p>
+        </div>
+      </div>
+    </div>
+    <div class="beat" data-s="site" style="--hold:310vh">
+      <div class="beat__in">
+        <div class="col col--site">
+          <ul class="tabs" id="kind-tabs" aria-label="サイト制作の種類">
+            <li><a href="#kind-hp">ホームページ</a></li>
+            <li><a href="#kind-lp">LP</a></li>
+            <li><a href="#kind-tpl">Studioテンプレート</a></li>
+            <li><a href="#kind-member">会員サイト</a></li>
+            <li><a href="#kind-immersive">没入型サイト</a></li>
+          </ul>
+          <div class="panes" data-p="site" id="kinds">
+            <div class="pane">
+              <p class="name">ホームページは、<br>集客の要です。</p>
+              <p class="one">信頼される<span class="sp wb"></span>会社には、<span class="sp wb"></span>きちんとした<span class="sp wb"></span>ホームページが<span class="sp wb"></span>あります。</p>
+            </div>
+            <div class="pane">
+              <p class="name">目的に合わせて、<br>つくり方を選べます。</p>
+            </div>
+            <article class="pane" id="kind-hp">
+              <h3 class="name">ホームページ<span class="sp wb"></span>制作</h3>
+              <p class="one">会社の価値を、<br>言葉にするところから。</p>
+              <h4 class="do">やること</h4>
+              <ul class="when">
+                <li>ミッション、<span class="sp wb"></span>ビジョン、<span class="sp wb"></span>バリューの整理</li>
+                <li>構成、<span class="sp wb"></span>原稿、<span class="sp wb"></span>デザイン</li>
+                <li>制作と公開</li>
+              </ul>
+            </article>
+            <article class="pane" id="kind-lp">
+              <h3 class="name">LP制作</h3>
+              <p class="one">申し込みに、的を絞った1枚。</p>
+              <h4 class="do">やること</h4>
+              <ul class="when">
+                <li>読む人の悩みの<span class="sp wb"></span>整理</li>
+                <li>申し込みまでの<span class="sp wb"></span>構成</li>
+                <li>デザインと公開</li>
+              </ul>
+            </article>
+            <article class="pane" id="kind-tpl">
+              <h3 class="name">Studio<span class="sp wb"></span>テンプレート制作</h3>
+              <p class="one">LPの量産や、Studioでの<br>受注に使えるひな形です。</p>
+              <h4 class="do">やること</h4>
+              <ul class="when">
+                <li>LP、<span class="sp wb"></span>ホームページの<span class="sp wb"></span>ひな形づくり</li>
+                <li>色や書体の<span class="sp wb"></span>ルールづくり</li>
+                <li>複数パターンの量産</li>
+              </ul>
+            </article>
+            <article class="pane" id="kind-member">
+              <h3 class="name">会員サイト<span class="sp wb"></span>制作</h3>
+              <p class="one">セキュリティ対策、<br>十分にできていますか？</p>
+              <h4 class="do">やること</h4>
+              <ul class="when">
+                <li>会員登録とログイン</li>
+                <li>会員だけの<span class="sp wb"></span>ページ、<span class="sp wb"></span>予約の受付</li>
+                <li>情報を見られる<span class="sp wb"></span>人の設定</li>
+              </ul>
+            </article>
+            <article class="pane" id="kind-immersive">
+              <h3 class="name">没入型サイト<span class="sp wb"></span>制作</h3>
+              <p class="one">商品やサービスを、<br>体験してもらう。</p>
+              <h4 class="do">やること</h4>
+              <ul class="when">
+                <li>体験の<span class="sp wb"></span>筋書きづくり</li>
+                <li>3Dと動きの制作</li>
+                <li>申し込みページへの<span class="sp wb"></span>つなぎ</li>
+              </ul>
+            </article>
+            <div class="pane">
+              <p class="name">ECサイトや<span class="sp wb"></span>SEO対策も、<br>承ります。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <i class="mk" data-t="8.12" style="--y:62vh"></i>
+    </div>
+  </section>
+
+  <section id="film" class="sec" aria-labelledby="h-film">
+    <div class="door" data-door="2">
+      <div class="door__pin">
+        <p class="door__q">仕事の魅力、<br>文章と写真だけで<br class="sp">伝わっていますか？</p>
+        <div class="door__a">
+          <span class="kind">つくる</span>
+          <h2 id="h-film" tabindex="-1">映像制作</h2>
+          <p>見る人を<span class="sp wb"></span>引き込む、<span class="sp wb"></span>没入型の<span class="sp wb"></span>映像を<span class="sp wb"></span>つくります。</p>
+        </div>
+      </div>
+    </div>
+    <div class="beat" data-s="film" style="--hold:74vh">
+      <div class="beat__in">
+        <div class="col">
+          <div class="panes" data-p="film">
+            <div class="pane">
+              <p class="name">映像制作</p>
+              <p class="one">企画から仕上げまで、<br>担当いたします。</p>
+              <h4 class="do">つくれるもの</h4>
+              <ul class="when">
+                <li>ホームページの<span class="sp wb"></span>冒頭の映像</li>
+                <li>会社紹介、<span class="sp wb"></span>採用の映像</li>
+                <li>商品や<span class="sp wb"></span>サービスの<span class="sp wb"></span>紹介映像</li>
+                <li>SNS、<span class="sp wb"></span>広告の<span class="sp wb"></span>ショート動画</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="door door--big door--one" data-big="one">
+      <div class="door__pin">
+        <div class="big__in" id="one">
+          <h2>ひとつだけの<span class="sp wb"></span>ご依頼も、<br>お引き受け<span class="sp wb"></span>いたします。</h2>
+          <p class="big__p">システムだけ、<span class="sp wb"></span>ホームページだけ、<span class="sp wb"></span>映像だけでも<span class="sp wb"></span>構いません。<br>ここにないものも、<span class="sp wb"></span>お気軽に<span class="sp wb"></span>お聞かせください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inhouse" class="sec" aria-labelledby="h-inhouse">
+    <div class="door" data-door="3">
+      <div class="door__pin">
+        <p class="door__q">日々の更新や運用も、<br>社内でできたらと<br class="sp">思いませんか？</p>
+        <div class="door__a">
+          <span class="kind">社内で動かす</span>
+          <h2 id="h-inhouse" tabindex="-1">内製化支援</h2>
+          <p>おつくりした<span class="sp wb"></span>システムや<span class="sp wb"></span>サイトを、<span class="sp wb"></span>社内で<span class="sp wb"></span>動かせるように<span class="sp wb"></span>お手伝いいたします。</p>
+        </div>
+      </div>
+    </div>
+    <div class="beat" data-s="inhouse" style="--hold:58vh">
+      <div class="beat__in">
+        <div class="col">
+          <div class="panes" data-p="inhouse">
+            <div class="pane">
+              <p class="name">内製化支援</p>
+              <p class="one">担当の方と、一緒に<br>操作しながら進めます。</p>
+              <h4 class="do">やること</h4>
+              <ul class="when">
+                <li>操作と管理の<span class="sp wb"></span>引き継ぎ</li>
+                <li>手順書づくり</li>
+                <li>社内で直すための<span class="sp wb"></span>指導</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai" class="sec" aria-labelledby="h-ai">
+    <div class="door" data-door="4">
+      <div class="door__pin">
+        <p class="door__q">次は、自分たちで<br>つくってみませんか？</p>
+        <div class="door__a">
+          <span class="kind">自分たちでつくる</span>
+          <h2 id="h-ai" tabindex="-1">AI導入支援</h2>
+          <p>AIを使って、<span class="sp wb"></span>必要なものを<span class="sp wb"></span>社内で<span class="sp wb"></span>つくれるように<span class="sp wb"></span>お手伝いいたします。</p>
+        </div>
+      </div>
+    </div>
+    <div class="beat" data-s="ai" style="--hold:92vh">
+      <div class="beat__in">
+        <div class="col">
+          <div class="panes" data-p="ai">
+            <div class="pane">
+              <p class="name">AI導入支援</p>
+              <p class="one">ClaudeやCodexを、<br>仕事で使える道具にします。</p>
+              <h4 class="do">やること</h4>
+              <ul class="when">
+                <li>導入の設定と<span class="sp wb"></span>ルールづくり</li>
+                <li>書類の下書き、<span class="sp wb"></span>記録の整理</li>
+                <li>AIを使った<span class="sp wb"></span>社内の<span class="sp wb"></span>道具づくり</li>
+                <li>AI活用セミナー</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="gap" style="--h:16vh"></div>
+  </section>
+
+  <section id="works" class="sec" aria-labelledby="h-works">
+    <div class="door door--big" data-big="works">
+      <div class="door__pin">
+        <div class="big__in">
+          <h2 id="h-works" tabindex="-1">制作実績</h2>
+          <p class="big__p">これまでにつくった<span class="sp wb"></span>サイトから、<span class="sp wb"></span>ご紹介いたします。</p>
+        </div>
+      </div>
+    </div>
+    <div id="hall" class="hall"><div class="hall__pin"></div></div>
+    <div class="beat beat--flow" data-s="list">
+      <div class="list">
+        <div class="list__rows">
+          <h3 class="list__title">実績一覧</h3>
+          <ul id="works-list"></ul>
+          <ul id="works-more" hidden></ul>
+          <button type="button" class="btn btn--sub list__more" id="works-btn" aria-expanded="false" aria-controls="works-more">すべての実績を見る</button>
+        </div>
+        <div class="list__view" aria-hidden="true"><div class="list__frame"><img id="works-view" alt="" decoding="async"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="value" class="sec" aria-labelledby="h-value">
+    <div class="beat" data-s="value" style="--hold:66vh">
+      <div class="beat__in">
+        <div class="col">
+          <h2 id="h-value" tabindex="-1">大切にしていること</h2>
+          <div class="why" id="why">
+            <div><h3>担当が<span class="sp wb"></span>最後まで<span class="sp wb"></span>変わらない</h3><p>最初のご相談から<span class="sp wb"></span>制作、<span class="sp wb"></span>公開後まで、<span class="sp wb"></span>代表が<span class="sp wb"></span>窓口になります。<span class="sp wb"></span>経緯を<span class="sp wb"></span>説明し直す<span class="sp wb"></span>必要が<span class="sp wb"></span>ありません。</p></div>
+            <div><h3>細部まで作り込む</h3><p>このサイトの<span class="sp wb"></span>3D表現も、<span class="sp wb"></span>自社で<span class="sp wb"></span>設計から<span class="sp wb"></span>実装まで<span class="sp wb"></span>行っています。<span class="sp wb"></span>見た目、<span class="sp wb"></span>動き、<span class="sp wb"></span>読みやすさの<span class="sp wb"></span>細部まで<span class="sp wb"></span>手を入れます。</p></div>
+            <div><h3>AIを毎日使っている</h3><p>自社の制作にも<span class="sp wb"></span>AIを<span class="sp wb"></span>日常的に<span class="sp wb"></span>使っています。<span class="sp wb"></span>使って<span class="sp wb"></span>分かったことを<span class="sp wb"></span>もとに、<span class="sp wb"></span>業務への<span class="sp wb"></span>取り入れ方を<span class="sp wb"></span>ご提案いたします。</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" class="sec" aria-labelledby="h-flow">
+    <div class="flow">
+      <div class="flow__pin">
+        <div class="col">
+          <h2 id="h-flow" tabindex="-1">ご相談の流れ</h2>
+          <ol class="steps" id="steps">
+            <li><h3>ご相談・お見積り</h3><p>お困りの作業を<span class="sp wb"></span>うかがい、<span class="sp wb"></span>内容に合わせて<span class="sp wb"></span>個別に<span class="sp wb"></span>お見積りします。</p></li>
+            <li><h3>ご契約・キックオフ</h3><p>契約を結び、<span class="sp wb"></span>進め方と役割、<span class="sp wb"></span>必要な素材を<span class="sp wb"></span>確認します。</p></li>
+            <li><h3>設計・画面づくり</h3><p>実際の画面を<span class="sp wb"></span>お見せし、<span class="sp wb"></span>確認しながら<span class="sp wb"></span>決めていきます。</p></li>
+            <li><h3>開発・制作</h3><p>決まった内容を<span class="sp wb"></span>もとにつくり、<span class="sp wb"></span>動きと表示を<span class="sp wb"></span>確かめます。</p></li>
+            <li><h3>導入・引き継ぎ</h3><p>使い始めるまで<span class="sp wb"></span>付き添い、<span class="sp wb"></span>社内で<span class="sp wb"></span>回せるように<span class="sp wb"></span>引き継ぎます。</p></li>
+          </ol>
+        </div>
+      </div>
+      <i class="mk" data-k="flow" data-j="0" style="--y:0vh"></i>
+      <i class="mk" data-k="flow" data-j="1" style="--y:70vh"></i>
+    </div>
+  </section>
+
+  <section id="price" class="sec" aria-labelledby="h-price">
+    <div class="beat" data-s="price" style="--hold:46vh">
+      <div class="beat__in">
+        <div class="col col--fee">
+          <h2 id="h-price" tabindex="-1">料金の目安</h2>
+          <p class="lead">はじめて<span class="sp wb"></span>依頼される方へ。<br>一般的に、<span class="sp wb"></span>このくらいから<span class="sp wb"></span>かかります。</p>
+          <ul class="fee" id="fee">
+            <li><h3>業務支援<span class="sp wb"></span>システム開発</h3><b>50万円から</b><p>機能の数や、<span class="sp wb"></span>使う人数で<span class="sp wb"></span>変わります。</p></li>
+            <li><h3>サイト制作</h3><b>30万円から</b><p>ページ数や、<span class="sp wb"></span>デザインで<span class="sp wb"></span>変わります。</p><small>テンプレートを<span class="sp wb"></span>使う場合は、<span class="sp wb"></span>10万円から</small></li>
+            <li><h3>映像制作</h3><b>50万円から</b><p>長さや、<span class="sp wb"></span>3DCGの有無で<span class="sp wb"></span>変わります。</p></li>
+          </ul>
+          <p class="fee__note">世の中の<span class="sp wb"></span>一般的な<span class="sp wb"></span>目安で、<span class="sp wb"></span>弊社の<span class="sp wb"></span>お見積りでは<span class="sp wb"></span>ありません。</p>
+          <p class="fee__own">弊社への<span class="sp wb"></span>ご依頼は、<span class="sp wb"></span>内製化支援や<span class="sp wb"></span>AI導入支援も<span class="sp wb"></span>含めて、<span class="sp wb"></span>内容を<span class="sp wb"></span>うかがってから<span class="sp wb"></span>詳しい<span class="sp wb"></span>お見積りを<span class="sp wb"></span>お出しいたします。</p>
+          <div class="acts">
+            <div class="acts__main"><a class="btn btn--main" href="mailto:info@studio-works.jp?subject=%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" data-cta="price">まずは聞いてみる</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="company" class="sec" aria-labelledby="h-company">
+    <div class="beat" data-s="company" style="--hold:8vh">
+      <div class="beat__in">
+        <div class="col">
+          <h2 id="h-company" tabindex="-1">会社概要</h2>
+          <table class="co">
+            <tr><th scope="row">会社名</th><td>合同会社STUDIO WORKS<br><span lang="en">STUDIO WORKS LLC.</span></td></tr>
+            <tr><th scope="row">事業内容</th><td>業務支援<span class="sp wb"></span>システム開発、<span class="sp wb"></span>サイト制作<span class="sp wb"></span>（ホームページ、<span class="sp wb"></span>LP、<span class="sp wb"></span>ECサイト、<span class="sp wb"></span>会員サイト、<span class="sp wb"></span>Studio<span class="sp wb"></span>テンプレート、<span class="sp wb"></span>没入型サイト、<span class="sp wb"></span>SEO対策）、<span class="sp wb"></span>映像制作<span class="sp wb"></span>（ショート動画を<span class="sp wb"></span>含む）、<span class="sp wb"></span>内製化支援、<span class="sp wb"></span>AI導入支援</td></tr>
+            <tr><th scope="row">所在地</th><td>東京都渋谷区円山町</td></tr>
+            <tr><th scope="row">メール</th><td><a href="mailto:info@studio-works.jp" data-cta="company">info@studio-works.jp</a></td></tr>
+          </table>
+          <h3 class="news__title">お知らせ</h3>
+          <div id="news-list" class="news"></div>
+        </div>
+      </div>
+    </div>
+    <div class="gap" style="--h:10vh"></div>
+  </section>
+
+  <section id="contact" class="sec" aria-labelledby="h-contact">
+    <div class="beat" data-s="contact" style="--hold:64vh">
+      <div class="beat__in">
+        <div class="col">
+          <h2 id="h-contact" tabindex="-1" class="big"><span class="q">「</span>これ、できますか？」の<br>ひとことで<span class="sp wb"></span>大丈夫です。</h2>
+          <p class="lead">まだ整理できて<span class="sp wb"></span>いない段階で<span class="sp wb"></span>構いません。<br>ここに載って<span class="sp wb"></span>いないことも、<span class="sp wb"></span>お聞かせください。</p>
+          <div class="acts acts--stack">
+            <div class="acts__main">
+              <a class="btn btn--main btn--l" href="mailto:info@studio-works.jp?subject=%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B" data-cta="contact">メールで聞いてみる</a>
+            </div>
+            <p class="addr"><b>info@studio-works.jp</b><button type="button" class="copy" data-copy="contact">コピー</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <span class="foot__logo"><svg aria-hidden="true"><use href="#sw-mark"/></svg>合同会社STUDIO WORKS</span>
+    <nav aria-label="フッターメニュー">
+      <p><a href="#system">業務支援システム開発</a><a href="#site">サイト制作</a><a href="#film">映像制作</a><a href="#inhouse">内製化支援</a><a href="#ai">AI導入支援</a></p>
+      <p><a href="#works">制作実績</a><a href="#value">大切にしていること</a><a href="#flow">ご相談の流れ</a><a href="#price">料金の目安</a><a href="#company">会社概要</a><a href="#contact">お問い合わせ</a></p>
     </nav>
-
-    <main>
-        <!-- ============ HERO ============ -->
-        <section class="hero" id="hero">
-            <p class="hero__eyebrow"><span class="hero__dot"></span>CREATIVE STUDIO — TOKYO, JAPAN</p>
-            <h1 class="hero__title">
-                <span class="line"><span class="split" data-split>STUDIO</span></span>
-                <span class="line line--indent"><span class="split split--stroke" data-split>WORKS</span></span>
-            </h1>
-            <div class="hero__field">
-                <span class="hero__field-label">FIELD</span>
-                <span class="hero__role" id="hero-role">WEB PRODUCTION</span>
-            </div>
-            <p class="hero__lead">
-                Web制作・Web開発・AI導入支援。<br>
-                デザインとテクノロジーで、事業を前に進めるクリエイティブスタジオ。
-            </p>
-            <ul class="hero__stats">
-                <li><span class="hero__stat-num" data-count>3</span><span class="hero__stat-label">FIELDS</span></li>
-                <li><span class="hero__stat-num" data-count>1</span><span class="hero__stat-label">TEAM</span></li>
-                <li><span class="hero__stat-num">∞</span><span class="hero__stat-label">ITERATION</span></li>
-            </ul>
-            <div class="scroll-cue" aria-hidden="true">
-                <span>SCROLL</span>
-                <i></i>
-            </div>
-        </section>
-
-        <!-- ============ MARQUEE ============ -->
-        <div class="marquee" aria-hidden="true">
-            <div class="marquee__track" id="marquee-track">
-                <span>WEB PRODUCTION <em>✳</em> WEB DEVELOPMENT <em>✳</em> AI INTEGRATION <em>✳</em>&nbsp;</span>
-                <span>WEB PRODUCTION <em>✳</em> WEB DEVELOPMENT <em>✳</em> AI INTEGRATION <em>✳</em>&nbsp;</span>
-                <span>WEB PRODUCTION <em>✳</em> WEB DEVELOPMENT <em>✳</em> AI INTEGRATION <em>✳</em>&nbsp;</span>
-                <span>WEB PRODUCTION <em>✳</em> WEB DEVELOPMENT <em>✳</em> AI INTEGRATION <em>✳</em>&nbsp;</span>
-            </div>
-        </div>
-
-        <!-- ============ CONCEPT ============ -->
-        <section class="section section--concept" id="concept">
-            <header class="sec-head">
-                <span class="sec-head__idx">01</span>
-                <span class="sec-head__label" data-scramble>CONCEPT</span>
-            </header>
-            <h2 class="concept__title">
-                <span class="line"><span class="split" data-split>Partnership</span></span>
-                <span class="line"><span class="split" data-split>in Growth.</span></span>
-            </h2>
-            <div class="concept__body">
-                <p class="concept__lead" data-scrub-text>
-                    STUDIO WORKSは、Web制作・Web開発・AI導入支援を手がけるクリエイティブスタジオ。クリエイティブは、見た目の美しさを競うものではなく、ビジネスの課題を解決するための手段です。私たちは単なる制作代行ではなく、戦略から設計・デザイン・実装・運用までをワンストップで担い、クライアントの成長に伴走するパートナーであり続けます。
-                </p>
-                <p class="concept__en">ANALYZE / DESIGN / BUILD / OPERATE — ALL UNDER ONE ROOF.</p>
-            </div>
-        </section>
-
-        <!-- ============ WORKS (horizontal) ============ -->
-        <section class="section section--works" id="works">
-            <div class="works__pin">
-                <header class="sec-head sec-head--works">
-                    <span class="sec-head__idx">02</span>
-                    <span class="sec-head__label" data-scramble>SELECTED WORKS</span>
-                </header>
-                <div class="works__hint" aria-hidden="true">SCROLL DOWN → MOVE RIGHT</div>
-                <div class="works__track" id="works-track">
-                    <div class="works__intro">
-                        <p class="works__intro-big">SELECTED<br>WORKS</p>
-                        <p class="works__intro-txt">Web制作を中心とした実績の一部をご紹介。<br>カードを選ぶと実際のサイトが開きます。</p>
-                    </div>
-                    <!-- work cards injected by JS -->
-                    <div class="works__end">
-                        <p class="works__end-big">YOUR<br>PROJECT<br>HERE ?</p>
-                        <a class="btn btn--ghost" href="#contact" data-scroll-to data-magnetic><span>相談してみる</span></a>
-                    </div>
-                </div>
-                <div class="works__progress" aria-hidden="true"><i id="works-progress"></i></div>
-                <a class="works__skip" href="#service" data-scroll-to>SKIP →</a>
-            </div>
-        </section>
-
-        <!-- ============ SERVICE (light) ============ -->
-        <section class="section section--service" id="service">
-            <header class="sec-head">
-                <span class="sec-head__idx">03</span>
-                <span class="sec-head__label" data-scramble>SERVICE</span>
-            </header>
-            <h2 class="svc__title">
-                <span class="line"><span class="split" data-split>What we do.</span></span>
-            </h2>
-            <p class="svc__lead">
-                事業課題に応じて、現状分析・企画・制作・運用までワンストップで提供。<br class="pc-only">
-                「作って終わり」ではなく、成果につながる支援を行います。
-            </p>
-
-            <ul class="svc__list">
-                <li class="svc__row" data-svc>
-                    <div class="svc__row-head">
-                        <span class="svc__num">01</span>
-                        <h3 class="svc__en">WEB PRODUCTION</h3>
-                        <span class="svc__jp">Web制作</span>
-                        <span class="svc__arrow" aria-hidden="true">→</span>
-                    </div>
-                    <div class="svc__row-body">
-                        <p class="svc__desc">
-                            「伝わる」を設計する、ハイエンドなサイト制作。Studioを中心に、コーポレートサイト・LP・採用サイトを企画から公開まで一貫して手がけます。目に留まる表現と、成果につながる情報設計を両立します。
-                        </p>
-                        <ul class="svc__tags">
-                            <li>Studio</li><li>コーポレートサイト</li><li>LP</li><li>採用サイト</li><li>CMS構築</li>
-                        </ul>
-                    </div>
-                </li>
-                <li class="svc__row" data-svc>
-                    <div class="svc__row-head">
-                        <span class="svc__num">02</span>
-                        <h3 class="svc__en">WEB DEVELOPMENT</h3>
-                        <span class="svc__jp">Web開発</span>
-                        <span class="svc__arrow" aria-hidden="true">→</span>
-                    </div>
-                    <div class="svc__row-body">
-                        <p class="svc__desc">
-                            業務システム・WebアプリケーションのUI/UX設計から実装まで。ユーザーにとって使いやすく、心地よい体験を軸に、事業の仕組みそのものをデザインします。
-                        </p>
-                        <ul class="svc__tags">
-                            <li>Webアプリ</li><li>業務システム</li><li>UI/UX設計</li><li>フルスクラッチ開発</li>
-                        </ul>
-                    </div>
-                </li>
-                <li class="svc__row" data-svc>
-                    <div class="svc__row-head">
-                        <span class="svc__num">03</span>
-                        <h3 class="svc__en">AI INTEGRATION</h3>
-                        <span class="svc__jp">AI導入支援</span>
-                        <span class="svc__arrow" aria-hidden="true">→</span>
-                    </div>
-                    <div class="svc__row-body">
-                        <p class="svc__desc">
-                            「AIを使いたいが、何から始めればいいか分からない」に応えます。業務フローの可視化から、ツール選定・構築・内製化支援まで。制作会社としてAIを日常的に使い倒している実務知見で伴走します。
-                        </p>
-                        <ul class="svc__tags">
-                            <li>業務改善</li><li>生成AI活用</li><li>自動化</li><li>内製化支援</li>
-                        </ul>
-                    </div>
-                </li>
-            </ul>
-
-            <div class="svc-sub">
-                <p class="svc-sub__label">+ SUPPORT</p>
-                <ul class="svc-sub__grid">
-                    <li>
-                        <span class="svc-sub__num" aria-hidden="true">S.01</span>
-                        <h4>SNS & LINE運用</h4>
-                        <p>SNS・LINE公式アカウントを活用した戦略的な運用支援。認知向上と集客に貢献します。</p>
-                        <span class="svc-sub__price"><small>参考価格</small>¥150,000〜</span>
-                    </li>
-                    <li>
-                        <span class="svc-sub__num" aria-hidden="true">S.02</span>
-                        <h4>LLMO & SEO</h4>
-                        <p>検索エンジンとAI検索の両方に最適化。アナリティクスを用いた分析・改善提案。</p>
-                        <span class="svc-sub__price"><small>参考価格</small>¥30,000〜/月</span>
-                    </li>
-                    <li>
-                        <span class="svc-sub__num" aria-hidden="true">S.03</span>
-                        <h4>保守・運用</h4>
-                        <p>公開後のサイトの保守・運用をサポートし、安定したサイト運営を実現します。</p>
-                        <span class="svc-sub__price"><small>参考価格</small>¥30,000〜/月</span>
-                    </li>
-                    <li>
-                        <span class="svc-sub__num" aria-hidden="true">S.04</span>
-                        <h4>コンテンツ制作</h4>
-                        <p>Webサイトに必要な文章作成や、写真・イラストなどの素材制作をサポートします。</p>
-                        <span class="svc-sub__price"><small>参考価格</small>¥100,000〜</span>
-                    </li>
-                </ul>
-            </div>
-            <p class="svc__note">
-                制作・開発の料金は、内容と規模に応じたオーダーメイドの個別お見積りです（サポートの金額は参考価格）。<br class="pc-only">
-                「何をどこまで頼めるか」の整理からで構いません。まずは課題をお聞かせください。
-            </p>
-        </section>
-
-        <!-- ============ REASON ============ -->
-        <section class="section section--reason" id="reason">
-            <header class="sec-head">
-                <span class="sec-head__idx">04</span>
-                <span class="sec-head__label" data-scramble>APPROACH</span>
-            </header>
-            <h2 class="reason__title">
-                <span class="line"><span class="split" data-split>How we work.</span></span>
-            </h2>
-            <ol class="reason__list">
-                <li class="reason__item">
-                    <span class="reason__num" aria-hidden="true">01</span>
-                    <div class="reason__body">
-                        <h3>戦略から運用まで、窓口はひとつ</h3>
-                        <p>
-                            企画・デザイン・実装・運用が分断されると、サイトは「作って終わり」になります。私たちはすべての工程を一気通貫で担うため、意思決定が速く、責任の所在が明確。公開後の改善まで同じチームで伴走します。
-                        </p>
-                    </div>
-                </li>
-                <li class="reason__item">
-                    <span class="reason__num" aria-hidden="true">02</span>
-                    <div class="reason__body">
-                        <h3>細部まで作り込む表現</h3>
-                        <p>
-                            このサイトで体験している動きや3D表現は、そのまま私たちの提供品質です。テンプレートに頼らない設計と、細部まで作り込むインタラクションで、埋もれないブランド体験を作ります。
-                        </p>
-                    </div>
-                </li>
-                <li class="reason__item">
-                    <span class="reason__num" aria-hidden="true">03</span>
-                    <div class="reason__body">
-                        <h3>制作の現場で毎日AIを使っているチーム</h3>
-                        <p>
-                            私たち自身が制作プロセスにAIを組み込み、スピードと品質を両立しています。ツールの紹介で終わらせず、「業務がどう変わるか」から逆算して、導入から定着まで実務目線で支援します。
-                        </p>
-                    </div>
-                </li>
-            </ol>
-        </section>
-
-        <!-- ============ NEWS ============ -->
-        <section class="section section--news" id="news">
-            <header class="sec-head">
-                <span class="sec-head__idx">05</span>
-                <span class="sec-head__label" data-scramble>NEWS</span>
-            </header>
-            <h2 class="news__title">
-                <span class="line"><span class="split" data-split>Updates.</span></span>
-            </h2>
-            <ul class="news__list" id="news-list">
-                <!-- injected by JS -->
-            </ul>
-        </section>
-
-        <!-- ============ CONTACT ============ -->
-        <section class="section section--contact" id="contact">
-            <header class="sec-head">
-                <span class="sec-head__idx">06</span>
-                <span class="sec-head__label" data-scramble>CONTACT</span>
-            </header>
-            <h2 class="contact__title">
-                <span class="line"><span class="split" data-split>Let's</span></span>
-                <span class="line line--indent"><span class="split split--stroke" data-split>talk.</span></span>
-            </h2>
-            <p class="contact__lead">
-                サイトのリニューアル、新規事業のWeb展開、AI導入の相談。<br>
-                「まだ整理できていない」段階からで構いません。お気軽にご連絡ください。
-            </p>
-            <div class="contact__actions">
-                <a class="btn btn--fill" href="https://lin.ee/N5mwJBL" target="_blank" rel="noopener noreferrer" data-magnetic>
-                    <span>相談してみる</span>
-                </a>
-                <a class="btn btn--ghost" href="mailto:info@studio-works.jp" data-magnetic>
-                    <span>info@studio-works.jp</span>
-                </a>
-            </div>
-
-            <dl class="contact__info">
-                <div class="contact__row">
-                    <dt>COMPANY</dt>
-                    <dd>STUDIO WORKS LLC.（合同会社STUDIO WORKS）</dd>
-                </div>
-                <div class="contact__row">
-                    <dt>BUSINESS</dt>
-                    <dd>Web Production / Web Development / AI Integration</dd>
-                </div>
-                <div class="contact__row">
-                    <dt>LOCATION</dt>
-                    <dd>Maruyama-cho, Shibuya-ku, Tokyo</dd>
-                </div>
-                <div class="contact__row">
-                    <dt>CONTACT</dt>
-                    <dd>info@studio-works.jp</dd>
-                </div>
-            </dl>
-
-            <footer class="footer">
-                <nav class="footer__nav">
-                    <a href="#concept" data-scroll-to data-scramble>CONCEPT</a>
-                    <a href="#works" data-scroll-to data-scramble>WORKS</a>
-                    <a href="#service" data-scroll-to data-scramble>SERVICE</a>
-                    <a href="#news" data-scroll-to data-scramble>NEWS</a>
-                    <a href="https://www.studio-works.jp/stuwor-port/" data-scramble>CANVAS ↗</a>
-                </nav>
-                <button class="footer__top" type="button" id="back-to-top" data-magnetic>
-                    <span>BACK TO TOP ↑</span>
-                </button>
-                <small class="footer__copy">&copy; <span id="copy-year">2026</span> STUDIO WORKS LLC. All Rights Reserved.</small>
-            </footer>
-        </section>
-    </main>
-
-    <!-- News Modal -->
-    <div class="modal" id="news-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-        <div class="modal__backdrop" data-modal-close></div>
-        <div class="modal__panel" data-lenis-prevent>
-            <button class="modal__close" type="button" aria-label="閉じる" data-modal-close>×</button>
-            <span class="modal__date" id="modal-date"></span>
-            <h2 class="modal__title" id="modal-title"></h2>
-            <div class="modal__body" id="modal-body"></div>
-        </div>
+    <div class="foot__end">
+      <a href="privacy.html">プライバシーポリシー</a>
+      <small>Claude、Codexは、<span class="sp wb"></span>それぞれ<span class="sp wb"></span>Anthropic、<span class="sp wb"></span>OpenAIの<span class="sp wb"></span>サービス名です。<br>© 合同会社STUDIO WORKS</small>
     </div>
-</body>
+  </div>
+</footer>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="vh" id="say" role="status" aria-live="polite"></p>
+<script type="module" src="site/main.js"></script>
+<script type="module" src="site/measure.js"></script>
+</body>
 </html>

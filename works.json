@@ -7,7 +7,8 @@
     "client": "スマートエンジニア株式会社",
     "production_period": "",
     "design": "",
-    "notes": ""
+    "notes": "",
+    "thumb": "site/works/01.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/229c81b1-267a-4e9c-a8b1-ab50d79bfa20",
@@ -17,7 +18,8 @@
     "client": "上郷どうぶつ病院",
     "production_period": "",
     "design": "",
-    "notes": ""
+    "notes": "",
+    "thumb": "site/works/02.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/cc917237-f99a-4757-a958-992c7b42a50f",
@@ -27,7 +29,8 @@
     "client": "FancyWebmate株式会社",
     "production_period": "",
     "design": "",
-    "notes": ""
+    "notes": "",
+    "thumb": "site/works/03.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/77fbe7cd-bfc5-4522-9947-a4d7c3b1052f",
@@ -48,7 +51,8 @@
     "client": "株式会社HOMEY",
     "production_period": "",
     "design": "",
-    "notes": ""
+    "notes": "",
+    "thumb": "site/works/05.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/83bb09c1-dcf4-455f-908b-689da4d559b2",
@@ -58,7 +62,8 @@
     "client": "FancyWebmate株式会社",
     "production_period": "",
     "design": "",
-    "notes": ""
+    "notes": "",
+    "hidden": true
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/3630a2bf-b4e9-4e27-b8bc-8a4a2cf3e8f4",
@@ -79,7 +84,8 @@
     "client": "FancyWebmate株式会社",
     "production_period": "",
     "design": "",
-    "notes": ""
+    "notes": "",
+    "thumb": "site/works/08.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/fcef2fee-c5fe-440f-bb8c-0bb2ea1e6c17",
@@ -89,7 +95,8 @@
     "client": "株式会社Ｍｉｒａｉ",
     "production_period": "2024.4",
     "design": "",
-    "notes": "Studio Store活用"
+    "notes": "Studio Store活用",
+    "thumb": "site/works/09.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/685055fc-f4b2-4434-a6e0-1ea133da179d",
@@ -99,7 +106,8 @@
     "client": "Life's Home",
     "production_period": "2025.5",
     "design": "",
-    "notes": ""
+    "notes": "",
+    "thumb": "site/works/10.jpg"
   },
   {
     "image": "images/eyebrow.png",
@@ -109,7 +117,8 @@
     "client": "FancyWebmate株式会社",
     "production_period": "",
     "design": "",
-    "notes": ""
+    "notes": "",
+    "thumb": "site/works/11.jpg"
   },
   {
     "image": "https://skill-hacks.co.jp/vigor/wp-content/uploads/2024/10/fv_vigor.jpg",
@@ -129,7 +138,8 @@
     "client": "FancyWebmate株式会社",
     "production_period": "",
     "design": "",
-    "notes": ""
+    "notes": "",
+    "thumb": "site/works/13.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/31fb22f2-d0cb-40bb-b82b-1f8b13f24ac1",
@@ -139,7 +149,8 @@
     "client": "FancyWebmate株式会社",
     "production_period": "",
     "design": "",
-    "notes": ""
+    "notes": "",
+    "thumb": "site/works/14.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/42702455-918e-4aff-a31b-4e65ce8cdbcb",
@@ -160,7 +171,8 @@
     "client": "FancyWebmate株式会社",
     "production_period": "",
     "design": "",
-    "notes": ""
+    "notes": "",
+    "thumb": "site/works/16.jpg"
   },
   {
     "image": "images/hyogo.png",
@@ -181,7 +193,8 @@
     "client": "FancyWebmate株式会社",
     "production_period": "",
     "design": "",
-    "notes": ""
+    "notes": "",
+    "thumb": "site/works/18.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/0de94098-171f-45fe-b8ab-066b52b5dcb8",
@@ -191,7 +204,8 @@
     "client": "FancyWebmate株式会社",
     "production_period": "",
     "design": "",
-    "notes": ""
+    "notes": "",
+    "thumb": "site/works/19.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/a4bf4760-9eb4-4c52-88cc-c8bc19c5f468",
@@ -201,7 +215,8 @@
     "client": "MURAYAMA DOG TRAINING SCHOOL",
     "production_period": "",
     "design": "",
-    "notes": "Studio Store活用"
+    "notes": "Studio Store活用",
+    "thumb": "site/works/20.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/5d885883-b21a-4724-a842-b1495b9cb5da",
@@ -211,7 +226,8 @@
     "client": "共新工業株式会社",
     "production_period": "2024.7",
     "design": "",
-    "notes": "Studio Store活用"
+    "notes": "Studio Store活用",
+    "thumb": "site/works/21.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/308143bd-17f4-4503-9faf-2c36f853af7b",
@@ -221,7 +237,8 @@
     "client": "",
     "production_period": "",
     "design": "",
-    "notes": "アニメーションのみ一部対応"
+    "notes": "アニメーションのみ一部対応",
+    "hidden": true
   },
   {
     "image": "images/tokyoprivate.png",
@@ -231,7 +248,8 @@
     "client": "",
     "production_period": "",
     "design": "",
-    "notes": "アニメーションのみ一部対応"
+    "notes": "アニメーションのみ一部対応",
+    "thumb": "site/works/23.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/6df8f5e1-0797-46e3-a176-9d5f31b24a1f",
@@ -241,7 +259,8 @@
     "client": "",
     "production_period": "2023.3",
     "design": "",
-    "notes": "Studio Store活用"
+    "notes": "Studio Store活用",
+    "thumb": "site/works/24.jpg"
   },
   {
     "image": "https://leala.ai/wp-content/uploads/2025-07-31-13.32.22-768x424.jpg",
@@ -251,7 +270,8 @@
     "client": "LEALA, Inc.",
     "production_period": "",
     "design": "",
-    "notes": "実装のみ対応"
+    "notes": "サイトの実装のみ対応",
+    "thumb": "site/works/25.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/160eb37d-752f-4996-a224-2b47ff410fd3",
@@ -261,7 +281,8 @@
     "client": "",
     "production_period": "2023.3",
     "design": "",
-    "notes": "Studio Store活用"
+    "notes": "Studio Store活用",
+    "thumb": "site/works/26.jpg"
   },
   {
     "image": "https://storage.googleapis.com/production-os-assets/assets/f3fdffe8-32e8-452c-877e-ea79a7c44099",

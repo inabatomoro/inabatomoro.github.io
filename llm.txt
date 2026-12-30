@@ -1,17 +1,17 @@
-# STUDIO WORKS LLC.
+# 合同会社STUDIO WORKS（STUDIO WORKS LLC.）
 
-> Web制作・Web開発・AI導入支援を手がける東京（渋谷）のクリエイティブスタジオ。
-> 戦略から設計・デザイン・実装・運用までワンストップで提供します。
+> 手作業を、仕組みに変える。業務支援システムの開発、ホームページや会員サイト、映像の制作から、内製化支援、AI導入支援までを手がける、東京（渋谷）の会社です。
+> 最初のご相談から公開後まで、代表が担当します。
 
-## Services
-- Web Production（Web制作）: Studioを中心としたコーポレートサイト・LP・採用サイト制作
-- Web Development（Web開発）: Webアプリ・業務システムのUI/UX設計と実装
-- AI Integration（AI導入支援）: 業務フロー可視化、生成AI活用、自動化、内製化支援
-- Support: SNS & LINE運用 / LLMO & SEO / 保守・運用 / コンテンツ制作
-- 料金は内容・規模に応じた個別お見積り
+## できること
+- 業務支援システム開発: 見積書と請求書の発行、注文と在庫の管理、日報と月末の集計など、手で行っている作業を会社に合った仕組みに置き換えます
+- サイト制作: ホームページ、LP、Studioテンプレート、会員サイト、没入型サイト、ECサイト、SEO対策
+- 映像制作: ホームページの冒頭の映像、会社紹介、採用、商品やサービスの紹介、ショート動画
+- 内製化支援: 操作と管理の引き継ぎ、手順書づくり、社内で直すための指導
+- AI導入支援: ClaudeやCodexの導入の設定とルールづくり、AIを使った社内の道具づくり、AI活用セミナー
+- 料金は、内容をうかがってから個別にお見積りします
 
 ## Links
 - Site: https://www.studio-works.jp/
-- English: https://www.studio-works.jp/en.html
-- Works data: https://www.studio-works.jp/works.json
+- Privacy policy: https://www.studio-works.jp/privacy.html
 - Contact: info@studio-works.jp

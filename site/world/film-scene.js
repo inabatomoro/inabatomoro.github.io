@@ -1,0 +1,22 @@
+// 大画面に流れる映像: 架空の工場の通り抜けを、その場で描く。映写室と土台の上のスクリーンが同じ映像を使う
+import * as THREE from 'three';
+import { std } from './mat.js';
+const C = (h) => new THREE.Color(h);
+// ロボットアーム（関節で動く）
+export function makeArm(mk) {
+  const M = [mk(0xc08a3e, .5), mk(0x2b312d, .5), mk(0x9aa39a, .35)], g = new THREE.Group(), B = (w, h, d, m, x, y, z, p) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M[m]); o.position.set(x, y, z); o.castShadow = true; p.add(o); return o; }, cy = (r, h, m, p) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 24).rotateX(Math.PI / 2), M[m]); o.castShadow = true; p.add(o); return o; };
+  B(1.7, .5, 1.7, 1, 0, .25, 0, g); const a = new THREE.Group(); a.position.y = .5; g.add(a); B(1.1, .9, 1.1, 0, 0, .45, 0, a); const b = new THREE.Group(); b.position.y = 1.1; a.add(b); cy(.52, 1.2, 1, b); B(.62, 2.9, .7, 0, 0, 1.45, 0, b); const c = new THREE.Group(); c.position.y = 2.9; b.add(c); cy(.44, 1.05, 1, c); B(.5, 2.5, .56, 0, 0, 1.25, 0, c); const d = new THREE.Group(); d.position.y = 2.5; c.add(d); cy(.3, .8, 2, d); B(.7, .2, .5, 2, 0, .3, 0, d); B(.14, .6, .4, 2, -.28, .65, 0, d); B(.14, .6, .4, 2, .28, .65, 0, d);
+  g.pose = (t, s) => { a.rotation.y = s * (.2 + Math.sin(t * .9) * .5); b.rotation.z = s * (.35 + Math.sin(t * 1.1 + 1) * .22); c.rotation.z = s * (1.35 + Math.sin(t * 1.3 + 2) * .3); d.rotation.z = s * .5; }; g.pose(0, 1); return g;
+}
+function filmScene(R) { // 大画面に流す映像。別の小さな世界をその場で描く
+  const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(46, 2.9, .1, 90), L = 12, NM = 7, mods = [], arms = []; s.background = C('#26302b'); s.fog = new THREE.Fog(0x3d4a43, 16, 74); const mk = (c, r) => new THREE.MeshStandardMaterial({ color: c, roughness: r }), col = mk(0x6b766e, .6), dk = mk(0x323b35, .6), lampM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff0cf).multiplyScalar(2.2) }), win = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xcfe3dc).multiplyScalar(.75) }), box = [mk(0xb79a6c, .8), mk(0xd9dcd3, .7), mk(0x6fa862, .6)];
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 200).rotateX(-Math.PI / 2), mk(0x59645c, .35)); s.add(fl); const add = (g, w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); g.add(o); return o; };
+  for (let i = 0; i < NM; i++) { const g = new THREE.Group(); s.add(g); mods.push(g); for (const x of [-1, 1]) { add(g, .8, 10, .8, col, x * 9, 5, 0); add(g, .3, 6.4, 8.6, win, x * 11, 5.4, -6); add(g, .5, .8, 12, dk, x * 11, 1.2, -6); add(g, .34, .16, 9, lampM, x * 4.6, 9.1, -6); add(g, 2.2, 2.6, 3.4, col, x * 7.2, 1.3, -6); add(g, 1.5, .8, 2.4, dk, x * 7.2, 3, -6); add(g, 1.2, .2, .1, lampM, x * 7.2, 2, -4.26); } add(g, 19, .7, .7, dk, 0, 9.9, 0); add(g, .5, .5, 12, dk, -3, 9.7, -6); add(g, .5, .5, 12, dk, 3, 9.7, -6); add(g, 2.8, .3, 12, dk, 0, 1.5, -6); add(g, .2, .5, 12, col, -1.5, 1.6, -6); add(g, .2, .5, 12, col, 1.5, 1.6, -6); add(g, .4, 1.4, .4, col, -1.1, .7, -3); add(g, .4, 1.4, .4, col, 1.1, .7, -3);
+    for (const x of [-1, 1]) { const a = makeArm(mk); a.position.set(x * 3.7, 0, x > 0 ? -2.5 : -8.5); a.rotation.y = x > 0 ? 0 : Math.PI; g.add(a); arms.push(a); } }
+  const bx = []; for (let i = 0; i < 20; i++) { const o = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1 + (i % 3) * .35, 1.5), box[i % 7 === 3 ? 2 : i % 2]); s.add(o); bx.push(o); }
+  s.add(new THREE.HemisphereLight(0xdfeee6, 0x3a3f36, 1.5)); const k = new THREE.DirectionalLight(0xffe9c4, 2.6); k.position.set(6, 12, 6); s.add(k); const k2 = new THREE.DirectionalLight(0xbfe0d6, 1.1); k2.position.set(-9, 6, -4); s.add(k2);
+  const rt = new THREE.WebGLRenderTarget(1408, 486, { type: THREE.HalfFloatType, samples: 4, generateMipmaps: false });
+  return { rt, draw(time) { const z = time * 8.5, o = z % L; mods.forEach((g, i) => { g.position.z = 6 - i * L + o; }); arms.forEach((a, i) => a.pose(time * 1.4 + i * 1.7, 1)); bx.forEach((b, i) => { const q = ((i * 4 + time * 4.6) % 80); b.position.set(Math.sin(i * 9) * .2, 2.2 + (i % 3) * .17, 8 - q * 1); b.rotation.y = Math.sin(i * 5) * .2; b.visible = b.position.z < -.5; });
+    cam.position.set(Math.sin(time * .5) * 1.5, 4.5 + Math.sin(time * .37) * .9, 0); cam.rotation.set(-.05 + Math.sin(time * .43) * .03, Math.sin(time * .5 + .8) * -.12, Math.sin(time * .5) * -.07); const p = R.getRenderTarget(); R.setRenderTarget(rt); R.render(s, cam); R.setRenderTarget(p); } };
+}
+let F = null; export const getFilm = (R) => (F ||= filmScene(R));
