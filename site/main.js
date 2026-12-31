@@ -7,21 +7,21 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
 
 /* ---------- 実績 ---------- */
-const HALL = ['www.smart-engineer.co.jp', 'kamigou-ah.com', 'kyoshin-kogyo.net', 'mirai-kobe'];
-const FIRST = [...HALL, 'www.h-o-m-e-y.com', 'leala.ai', 'lifes-home.com', 'bimoji']; // 一覧で最初から見せる8件。残りはボタンで開く
+const HALL = ['daiyon.jp', 'femtech-shinsaibashi.com/home', 'femtech-shinsaibashi.com/', 'www.smart-engineer.co.jp'];
+const FIRST = [...HALL, 'www.h-o-m-e-y.com', 'kyoshin-kogyo.net', 'mirai-kobe', 'kamigou-ah.com']; // 一覧で最初から見せる8件。残りはボタンで開く
 const NAMES = { 'www.h-o-m-e-y.com': '株式会社HOMEY', 'remote-sales': '未経験から始める在宅セールス', 'leala.ai': 'LEALA（製品紹介サイト）', 'lifes-home.com': 'Life’s Home', 'hayashi-komon2': '林顧問-2軍-', 'skill-hacks.co.jp/vigor': 'Vigor' };
 const nameOf = (w) => { for (const k in NAMES) if (w.url.includes(k)) return NAMES[k]; return w.title.split(/[|｜]/)[0].trim(); };
 const noteOf = (w) => [w.design, w.notes].filter((s) => /のみ/.test(s || '')).join('、');
 const data = async (u) => (await fetch(u)).json();
 const same = (w) => !w.client || w.client.replace(/'/g, '’') === w.name;
 async function works() {
-  const [a, b] = await Promise.all([[], data('works.json')]);
-  const all = [...a.map((w) => ({ ...w, image: './' + w.image })), ...b.filter((w) => !w.hidden).map((w) => ({ ...w, image: w.thumb || w.image }))].map((w) => ({ ...w, name: nameOf(w), note: noteOf(w) }));
+  const [a, b] = await Promise.all([data('site/works-latest.json').catch(() => []), data('works.json')]);
+  const all = [...a.map((w) => ({ ...w, image: 'site/' + w.image })), ...b.filter((w) => !w.hidden).map((w) => ({ ...w, image: w.thumb || w.image }))].map((w) => ({ ...w, name: nameOf(w), note: noteOf(w) }));
   const tagOf = (w) => w.name + (w.kind && all.filter((x) => x.name === w.name).length > 1 ? `（${w.kind}）` : ''); all.forEach((w) => { w.tag = tagOf(w); }); // 計測の目印。同じ名前の実績が2件ある時だけ種類も付ける
   const pick = (ks) => ks.map((k) => all.find((w) => (k.endsWith('/') ? w.url.endsWith(k) : w.url.includes(k)))).filter(Boolean), hall = pick(HALL), first = pick(FIRST);
   // 通路: 画面の反対側に名前を置く。画面の前に来た時だけ出す
   const pin = $('#hall .hall__pin'); let y = 0; hall.forEach((w, i) => {
-    const cap = el('div', { className: 'cap' + (i % 2 ? ' cap--r' : '') }, el('h3', {}, w.name)); if (w.kind) cap.append(el('p', { className: 'cap__kind', textContent: w.kind })); if (!same(w)) cap.append(el('p', { textContent: w.client })); const go = el('a', { href: w.url, target: '_blank', rel: 'noopener', textContent: 'サイトを見る' }); go.dataset.work = tagOf(w); cap.append(go); pin.append(cap);
+    const cap = el('div', { className: 'cap' + (i % 2 ? ' cap--r' : '') }, el('h3', {}, ...w.name.split(/(?=フェムテック)/).flatMap((s, i) => (i ? [el('span', { className: 'wb wb--on' }), s] : [s])))); if (w.kind) cap.append(el('p', { className: 'cap__kind', textContent: w.kind })); if (!same(w)) cap.append(el('p', { textContent: w.client })); const go = el('a', { href: w.url, target: '_blank', rel: 'noopener', textContent: 'サイトを見る' }); go.dataset.work = tagOf(w); cap.append(go); pin.append(cap);
     const [t0, t1] = hallT(i), big = i < 3; for (const [t, d] of [[t0, 0], [t1, big ? 32 : 17]]) { const m = el('i', { className: 'mk' }); m.dataset.t = t; m.style.setProperty('--y', y + d + 'vh'); $('#hall').append(m); } y += big ? 66 : 55;
   }); $('#hall').style.height = y + 32 + 'vh';
   const view = $('#works-view'), ul = $('#works-list'), more = $('#works-more'), btn = $('#works-btn'); let cur = null;
